@@ -8,7 +8,7 @@ from vinefungi.data import integrity as it
 from vinefungi.data.inventory import build_files, build_samples, load_pixels
 
 # The tiny tree cannot match paper counts (I9) or carry tile ids (I10).
-EXPECTED_WARNINGS = {"I9", "I10"}
+EXPECTED_WARNINGS = {"I9", "I10", "I15"}  # I15: NOT APPLICABLE without matches
 
 
 def run(ds, sha=None):
@@ -34,7 +34,7 @@ def test_clean_dataset_passes_and_is_untouched(ds):
     assert failed(checks) == set()
     assert all(c.status == it.PASS for i, c in checks.items()
                if i not in EXPECTED_WARNINGS)
-    assert list(checks) == [f"I{n}" for n in range(1, 15)]
+    assert list(checks) == [f"I{n}" for n in range(1, 16)]
     assert ds.tree_hash() == before
 
 
@@ -234,3 +234,12 @@ def test_tables_agree_and_truncate():
     md = it.to_markdown(table)
     assert "(+2 more)" in md and "| 7 | yes |" in md
     assert md == it.to_markdown(it.to_frame([c], {}))
+
+
+def test_i15_mask_agreement():
+    s = pd.DataFrame({"sample_id": ["a", "b", "c"],
+                      "mask_agreement": [1.0, 0.9, None]})
+    c = it.check_mask_agreement(s)
+    assert c.failing == ["b"] and c.checked == 2
+    assert it.check_mask_agreement(s[["sample_id"]]).status == it.NA
+    assert it.check_mask_agreement(s[:1]).status == it.PASS

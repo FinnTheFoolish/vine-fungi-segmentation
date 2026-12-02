@@ -13,3 +13,9 @@
 - 2026-12-02: Added I12 (folder labels conflict), I13 (unclassified files) and I14 (exact duplicates, warn) to the planned checks, splitting I8 so each can be decided separately.
 - 2026-12-02: I5 (provisional): mask foreground is > 127 in every channel (minimum over RGB); files unchanged. Alternatives: luminance conversion (pure green becomes about 150, so would count as fungus); > 0 (median synthetic foreground 59% instead of 6%). Revisit on author reply.
 - 2026-12-02: I12: keep all 13 files in both real folders, trust the (empty) masks, ignore the folder name as a label. Alternatives: drop them; trust the folder.
+- 2026-12-02: Recover `acquisition_id` by exact full-tile RGB match to an original; 12 M2_5 tiles need green = min(255, green + red), which holds on every pixel. Ambiguous or unmatched tiles stay null. Alternatives: single-channel match (blue is all zero in Microscope 2); similarity threshold (can guess wrong).
+- 2026-12-02: `group_id` links samples by duplicate, acquisition or rotation family. Alternative: separate columns only (easy to miss a link).
+- 2026-12-02: If DRIVE sources stay unknown, synthetic data are training-only, since rotation families do not link different crops of one DRIVE image (user approved). Alternative: cross-validate on rotation families.
+- 2026-12-02: Headline scores count each unique image once; all-files scores are reported for comparison (user approved). Alternative: all files only (copies dominate).
+- 2026-12-02: Added I15 (tile mask vs original mask crop, warn). Alternative: leave unchecked.
+- 2026-12-02: I15 (warning): keep the released tile masks for the 7 tiles that differ from their original mask, and treat the difference as label noise (user approved). Alternative: replace with the original mask crop.

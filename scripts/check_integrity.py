@@ -12,6 +12,7 @@ from vinefungi.data.integrity import (
     to_markdown,
 )
 from vinefungi.data.inventory import build_files, build_samples
+from vinefungi.data.matching import add_matches
 
 REPO = Path(__file__).resolve().parents[1]
 
@@ -21,8 +22,8 @@ def main() -> int:
     out.mkdir(parents=True, exist_ok=True)
     root = raw / "extracted"
     files = build_files(root)
-    checks = run_checks(files, build_samples(files), root, raw / ZIP_NAME,
-                        EXPECTED_SHA256)
+    checks = run_checks(files, add_matches(build_samples(files), root), root,
+                        raw / ZIP_NAME, EXPECTED_SHA256)
     resolved = load_resolutions(out / "integrity_resolutions.csv")
     table = to_frame(checks, resolved)
     table.to_csv(out / "integrity.csv", index=False)

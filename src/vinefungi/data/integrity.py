@@ -183,6 +183,15 @@ def check_unknown(files: pd.DataFrame) -> Check:
                  list(files[files["kind"] == "unknown"]["path"]))
 
 
+def check_mask_agreement(samples: pd.DataFrame) -> Check:
+    """I15: a matched tile's mask equals its original's mask at that position."""
+    if "mask_agreement" not in samples:
+        return Check("I15", "Tile masks agree with original masks", "warn", 0)
+    s = samples[samples["mask_agreement"].notna()]
+    return Check("I15", "Tile masks agree with original masks", "warn", len(s),
+                 list(s[s["mask_agreement"] < 1]["sample_id"]))
+
+
 def run_checks(files: pd.DataFrame, samples: pd.DataFrame, root: Path,
                zip_path: Path, expected_sha256: str) -> list[Check]:
     """Run every check; no check can stop another."""
@@ -194,6 +203,7 @@ def run_checks(files: pd.DataFrame, samples: pd.DataFrame, root: Path,
         check_synthetic_format(files), *check_duplicates(samples),
         check_counts(samples), check_group_metadata(samples),
         check_extreme_masks(samples, facts), check_unknown(files),
+        check_mask_agreement(samples),
     ]
     return sorted(checks, key=lambda c: int(c.id[1:]))
 

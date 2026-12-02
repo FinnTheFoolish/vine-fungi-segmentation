@@ -11,8 +11,9 @@
 | I7 | Synthetic images 256x256 RGB | error | PASS | 427 | 0 | no |  |  |  |
 | I8 | Duplicates share one mask | error | PASS | 1324 | 0 | no |  |  |  |
 | I9 | Counts match paper and UCI | warn | FAIL | 6 | 2 | no |  |  | B1: expected 247, found 0; C: expected 128, found 0 |
-| I10 | Grouping ids present | warn | FAIL | 1308 | 1308 | no |  | 0/1308 covered; 16 originals (paper: 15 acquisitions) | real_fungi/0; real_fungi/1; real_fungi/10; real_fungi/100; real_fungi/101 (+1303 more) |
+| I10 | Grouping ids present | warn | FAIL | 1308 | 427 | no |  | 881/1308 covered; 16 originals (paper: 15 acquisitions) | synthetic/0; synthetic/1; synthetic/10; synthetic/100; synthetic/101 (+422 more) |
 | I11 | No unexpected empty or full masks | warn | FAIL | 1324 | 11 | no |  |  | real_fungi/134; real_fungi/186; real_fungi/223; real_fungi/273; real_fungi/356 (+6 more) |
 | I12 | Image not in both fungi and no-fungi folders | error | FAIL | 1324 | 13 | no | Keep all 13 files; trust the masks (all empty); do not use the folder name as an image-level label. | 5 images | real_fungi/456; real_no_fungi/173; real_fungi/134; real_no_fungi/2; real_no_fungi/223 (+8 more) |
 | I13 | All files classified | warn | PASS | 2649 | 0 | no |  |  |  |
 | I14 | No exact duplicate images | warn | FAIL | 1324 | 474 | no |  | 159 groups, 1009 unique images | real_fungi/101; real_fungi/132; real_fungi/333; real_fungi/351; real_fungi/364 (+469 more) |
+| I15 | Tile masks agree with original masks | warn | FAIL | 881 | 7 | no |  |  | real_fungi/10; real_fungi/108; real_fungi/222; real_fungi/331; real_fungi/382 (+2 more) |

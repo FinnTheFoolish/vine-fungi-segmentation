@@ -33,7 +33,7 @@ def test_build_inventory_is_deterministic(repo, monkeypatch):
     first = {p.name: p.read_bytes() for p in out.iterdir()}
     m.main()
     assert {p.name: p.read_bytes() for p in out.iterdir()} == first
-    assert len(first) == 3
+    assert len(first) == 4
 
 
 def test_check_integrity_exit_codes(repo, monkeypatch):

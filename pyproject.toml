@@ -1,0 +1,26 @@
+[project]
+name = "vinefungi"
+version = "0.1.0"
+description = "Fungi segmentation in vine wood microscopy"
+requires-python = "==3.12.*"
+dependencies = [
+    "numpy>=2.5.5",
+    "pandas>=3.1.2",
+    "pillow>=13.0.0",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/vinefungi"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "ruff>=0.17.6",
+]

@@ -1,0 +1,3 @@
+id,decision
+I5,"Provisional until authors reply: files unchanged; foreground is > 127 in every colour channel, so greyscale synthetic masks are thresholded and stray green pixels are background."
+I12,"Keep all 13 files; trust the masks (all empty); do not use the folder name as an image-level label."

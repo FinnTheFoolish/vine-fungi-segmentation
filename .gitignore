@@ -221,3 +221,6 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Dataset (anchored: must not match src/vinefungi/data/)
+/data/

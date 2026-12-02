@@ -1,0 +1,14 @@
+part,subset,files,unique_images
+fold_1,real_fungi,511,202
+fold_1,real_no_fungi,34,28
+fold_2,real_fungi,26,26
+fold_2,real_no_fungi,11,11
+fold_3,real_fungi,5,5
+fold_3,real_no_fungi,79,79
+fold_4,real_fungi,4,4
+fold_4,real_no_fungi,76,76
+fold_5,real_fungi,5,5
+fold_5,real_no_fungi,61,61
+holdout,real_fungi,18,18
+holdout,real_no_fungi,51,51
+train_only,synthetic,427,427

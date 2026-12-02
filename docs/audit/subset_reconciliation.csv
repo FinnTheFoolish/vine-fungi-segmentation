@@ -1,0 +1,7 @@
+paper_subset,folder,expected,found,unique_images,note
+A,synthetic,427,427,427,
+B1,,247,0,0,
+B2,real_no_fungi,312,312,311,
+B3,real_fungi,569,569,260,
+C,,128,0,0,
+TOTAL,,1308,1308,993,combinations summing to found: A+B2+B3
